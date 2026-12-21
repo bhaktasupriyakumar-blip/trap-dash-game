@@ -398,3 +398,18 @@ function bindHold(id,key) {
 }
 bindHold('leftBtn','ArrowLeft'); bindHold('rightBtn','ArrowRight'); bindHold('jumpBtn',' ');
 makeLevel(); loop();
+function startFullScreen() {
+    const game = document.documentElement;
+
+    if (game.requestFullscreen) {
+        game.requestFullscreen().then(() => {
+            if (screen.orientation &&
+                screen.orientation.lock) {
+                screen.orientation.lock("landscape")
+                    .catch(() => {});
+            }
+        }).catch(err => {
+            console.log(err);
+        });
+    }
+}
