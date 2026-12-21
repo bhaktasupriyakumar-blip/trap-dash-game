@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trap Dash — Pixel Platformer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">▣</span><span>TRAP <b>DASH</b></span></div>
+      <div class="hud">
+        <span id="levelLabel">LEVEL 01</span>
+        <span id="deathsLabel">DEATHS: 0</span>
+      </div>
+    </header>
+
+    <section class="game-wrap">
+      <canvas id="game" width="960" height="540" aria-label="Trap Dash game"></canvas>
+      <div id="overlay" class="overlay">
+        <div class="panel">
+          <div class="eyebrow">A TINY GAME WITH BIG SURPRISES</div>
+          <h1 id="overlayTitle">TRAP <em>DASH</em></h1>
+          <p id="overlayText">Reach the green door. Watch your step — the level may not be what it seems.</p>
+          <button id="startBtn">PLAY GAME <span>▶</span></button>
+          <small>Move: A / D or ← / → &nbsp; · &nbsp; Jump: W / ↑ / SPACE</small>
+        </div>
+      </div>
+      <div id="toast" class="toast"></div>
+    </section>
+
+    <footer class="controls">
+      <div class="desktop-help"><span>← →</span> MOVE <span>SPACE</span> JUMP <span>R</span> RESTART</div>
+      <div class="touch-controls">
+        <button id="leftBtn" aria-label="Move left">◀</button>
+        <button id="jumpBtn" class="jump" aria-label="Jump">JUMP</button>
+        <button id="rightBtn" aria-label="Move right">▶</button>
+      </div>
+      <button id="restartBtn" class="restart">↻ RESTART</button>
+    </footer>
+    <p class="note">An original mini platform game inspired by tricky trap games.</p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
