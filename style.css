@@ -51,3 +51,41 @@ h1 em { color:var(--orange); font-style:normal; }
   .controls { gap:8px; }
   .restart { padding:8px; font-size:9px; }
 }
+/* Mobile Game Fix */
+@media (max-width: 650px) {
+  .panel {
+    padding: 12px 10px;
+  }
+
+  .eyebrow {
+    font-size: 9px;
+    margin-bottom: 5px;
+  }
+
+  h1 {
+    font-size: clamp(38px, 11vw, 60px);
+  }
+
+  .panel p {
+    font-size: 11px;
+    line-height: 1.35;
+    margin: 10px auto 12px;
+  }
+
+  #startBtn {
+    display: inline-block;
+    padding: 12px 22px;
+    font-size: 17px;
+  }
+
+  .panel small {
+    margin-top: 10px;
+  }
+
+  .touch-controls button {
+    min-height: 55px;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+}
