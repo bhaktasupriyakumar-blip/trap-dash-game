@@ -72,33 +72,32 @@ h1 em { color:var(--orange); font-style:normal; }
 
 
 
-/* MOBILE PLAY BUTTON FIX */
 
-@media screen and (max-width: 768px) {
-  #startScreen,
-  #startButton,
-  #playButton,
-  .start-screen,
-  .play-button {
-    display: flex !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    pointer-events: auto !important;
-  }
+/* SHOW MOBILE CONTROLS IN FULLSCREEN */
 
-  #playButton,
-  #startButton,
-  .play-button {
-    position: relative;
-    z-index: 999999;
-  }
+#mobileControls {
+  display: flex !important;
+  position: fixed !important;
+  bottom: 20px !important;
+  left: 15px !important;
+  right: 15px !important;
+  z-index: 999999 !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  pointer-events: none;
+}
 
-  canvas {
-    max-width: 100%;
-    height: auto;
-  }
+#mobileControls button {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  touch-action: none !important;
+  position: relative !important;
+  z-index: 999999 !important;
+}
 
-  body {
-    overflow-x: hidden;
-  }
+:fullscreen #mobileControls {
+  display: flex !important;
+  z-index: 999999 !important;
 }
