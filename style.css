@@ -73,28 +73,36 @@ h1 em { color:var(--orange); font-style:normal; }
 
 
 
-/* SHOW MOBILE CONTROLS IN FULLSCREEN */
 
-#mobileControls {
-  display: flex !important;
-  position: fixed !important;
-  bottom: 20px !important;
-  left: 15px !important;
-  right: 15px !important;
-  z-index: 999999 !important;
-  justify-content: space-between !important;
-  align-items: center !important;
-  pointer-events: none;
-}
+/* MOBILE PLAY BUTTON FIX */
 
-#mobileControls button {
-  display: block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  pointer-events: auto !important;
-  touch-action: none !important;
-  position: relative !important;
-  z-index: 999999 !important;
+@media screen and (max-width: 768px) {
+  #startScreen,
+  #startButton,
+  #playButton,
+  .start-screen,
+  .play-button {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+
+  #playButton,
+  #startButton,
+  .play-button {
+    position: relative;
+    z-index: 999999;
+  }
+
+  canvas {
+    max-width: 100%;
+    height: auto;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
 }
 
 :fullscreen #mobileControls {
