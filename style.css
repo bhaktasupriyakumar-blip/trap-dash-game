@@ -109,3 +109,45 @@ h1 em { color:var(--orange); font-style:normal; }
   display: flex !important;
   z-index: 999999 !important;
 }
+
+
+
+/* TRAP DASH MOBILE FULLSCREEN CONTROLS FIX */
+
+#mobileControls {
+    display: flex !important;
+    position: fixed !important;
+    bottom: max(20px, env(safe-area-inset-bottom)) !important;
+    left: 15px !important;
+    right: 15px !important;
+    width: auto !important;
+    z-index: 2147483647 !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    pointer-events: none !important;
+}
+
+#mobileControls button {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    touch-action: none !important;
+    position: relative !important;
+    z-index: 2147483647 !important;
+}
+
+/* Fullscreen */
+:fullscreen #mobileControls {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    z-index: 2147483647 !important;
+}
+
+:fullscreen #mobileControls button {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
