@@ -546,23 +546,72 @@ function connectButton(id, key) {
   });
 }
 
-connectButton("leftBtn", "left");
-connectButton("rightBtn", "right");
-connectButton("jumpBtn", "jump");
 
 
 
 
-if (touchKeys.left) {
-  // Player left movement
+
+/* MOBILE KEYBOARD CONTROL */
+
+function mobileKey(buttonId, key) {
+  const btn = document.getElementById(buttonId);
+  if (!btn) return;
+
+  let active = false;
+
+  function start(e) {
+    e.preventDefault();
+    if (active) return;
+    active = true;
+
+    document.dispatchEvent(
+      new KeyboardEvent("keydown", {
+        key: key,
+        bubbles: true,
+        cancelable: true
+      })
+    );
+  }
+
+  function stop(e) {
+    e.preventDefault();
+    if (!active) return;
+    active = false;
+
+    document.dispatchEvent(
+      new KeyboardEvent("keyup", {
+        key: key,
+        bubbles: true,
+        cancelable: true
+      })
+    );
+  }
+
+  btn.addEventListener("pointerdown", start);
+  btn.addEventListener("pointerup", stop);
+  btn.addEventListener("pointercancel", stop);
+  btn.addEventListener("lostpointercapture", stop);
 }
 
-if (touchKeys.right) {
-  // Player right movement
+mobileKey("leftBtn", "ArrowLeft");
+mobileKey("rightBtn", "ArrowRight");
+mobileKey("jumpBtn", " ");
+
+
+// FULLSCREEN
+
+async function goFullScreen() {
+  try {
+    if (!document.fullscreenElement) {
+      await document.documentElement.requestFullscreen();
+    } else {
+      await document.exitFullscreen();
+    }
+  } catch (error) {
+    console.error(error);
+  }
 }
 
-if (touchKeys.jump) {
-  // Player jump
-}
+
 
 
