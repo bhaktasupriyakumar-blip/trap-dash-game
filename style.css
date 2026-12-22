@@ -54,24 +54,31 @@ h1 em { color:var(--orange); font-style:normal; }
 
 
 
+
+
+
 #mobileControls {
-  display: flex;
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  left: 15px;
+  right: 15px;
   justify-content: space-between;
   align-items: center;
-  position: fixed;
-  bottom: 25px;
-  left: 20px;
-  right: 20px;
-  z-index: 9999;
+  z-index: 99999;
+  pointer-events: none;
 }
 
-#mobileControls button {
-  font-size: 22px;
-  padding: 18px 25px;
-  border: 2px solid #65cfc0;
-  border-radius: 12px;
+#mobileControls button,
+#fullBtn {
+  pointer-events: auto;
   background: #104c5b;
   color: white;
+  border: 2px solid #65cfc0;
+  border-radius: 12px;
+  padding: 15px 22px;
+  font-size: 20px;
+  font-weight: bold;
   touch-action: none;
 }
 
@@ -79,3 +86,20 @@ h1 em { color:var(--orange); font-style:normal; }
   display: flex;
   gap: 12px;
 }
+
+#fullBtn {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 100000;
+  font-size: 14px;
+}
+
+@media (pointer: coarse) {
+  #mobileControls {
+    display: flex;
+  }
+}
+
+
+
