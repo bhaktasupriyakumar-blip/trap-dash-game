@@ -400,32 +400,3 @@ function bindHold(id,key) {
 
 
 
-
-// MOBILE TOUCH CONTROLS
-
-function pressKey(key, pressed) {
-  const event = new KeyboardEvent(
-    pressed ? "keydown" : "keyup",
-    {
-      key: key,
-      code: key === " " ? "Space" :
-            key === "ArrowLeft" ? "ArrowLeft" :
-            key === "ArrowRight" ? "ArrowRight" : key,
-      bubbles: true
-    }
-  );
-
-  document.dispatchEvent(event);
-}
-
-function setupTouchButton(id, key) {
-  const btn = document.getElementById(id);
-
-  btn.addEventListener("pointerdown", e => {
-    e.preventDefault();
-    btn.setPointerCapture(e.pointerId);
-    pressKey(key, true);
-  });
-
-
-
