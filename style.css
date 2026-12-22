@@ -53,62 +53,41 @@ h1 em { color:var(--orange); font-style:normal; }
 }
 
 
-
-
-
-
-#mobileControls {
-  display: none;
-  position: fixed;
-  bottom: 20px;
-  left: 15px;
-  right: 15px;
-  justify-content: space-between;
-  align-items: center;
-  z-index: 99999;
-  pointer-events: none;
-}
-
-
-
-
-
-
-/* MOBILE PLAY BUTTON FIX */
-
-@media screen and (max-width: 768px) {
-  #startScreen,
-  #startButton,
-  #playButton,
-  .start-screen,
-  .play-button {
-    display: flex !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    pointer-events: auto !important;
+/* Mobile Game Fix */
+@media (max-width: 650px) {
+  .panel {
+    padding: 12px 10px;
   }
 
-  #playButton,
-  #startButton,
-  .play-button {
-    position: relative;
-    z-index: 999999;
+  .eyebrow {
+    font-size: 9px;
+    margin-bottom: 5px;
   }
 
-  canvas {
-    max-width: 100%;
-    height: auto;
+  h1 {
+    font-size: clamp(38px, 11vw, 60px);
   }
 
-  body {
-    overflow-x: hidden;
+  .panel p {
+    font-size: 11px;
+    line-height: 1.35;
+    margin: 10px auto 12px;
+  }
+
+  #startBtn {
+    display: inline-block;
+    padding: 12px 22px;
+    font-size: 17px;
+  }
+
+  .panel small {
+    margin-top: 10px;
+  }
+
+  .touch-controls button {
+    min-height: 55px;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
   }
 }
-
-:fullscreen #mobileControls {
-  display: flex !important;
-  z-index: 999999 !important;
-}
-
-
-
