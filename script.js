@@ -427,22 +427,5 @@ function setupTouchButton(id, key) {
     pressKey(key, true);
   });
 
-  function release() {
-    pressKey(key, false);
-  }
-
-  btn.addEventListener("pointerup", release);
-  btn.addEventListener("pointercancel", release);
-  btn.addEventListener("lostpointercapture", release);
-}
-
-setupTouchButton("leftBtn", "ArrowLeft");
-setupTouchButton("rightBtn", "ArrowRight");
-setupTouchButton("jumpBtn", " ");
-
-
-bindHold('leftBtn','ArrowLeft'); bindHold('rightBtn','ArrowRight'); bindHold('jumpBtn',' ');
-makeLevel(); loop();
-
 
 
