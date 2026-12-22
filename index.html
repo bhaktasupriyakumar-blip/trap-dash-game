@@ -3,8 +3,6 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
-
   <title>Trap Dash — Pixel Platformer</title>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -18,21 +16,23 @@
       </div>
 
 
+<!-- new -->
 
 
-</button>
+<div id="mobileControls">
+  <div class="moveButtons">
+    <button id="left">◀</button>
+    <button id="right">▶</button>
+  </div>
+  <button id="jump">JUMP ⬆</button>
+</div>
 
-      
+
+
     </header>
 
     <section class="game-wrap">
       <canvas id="game" width="960" height="540" aria-label="Trap Dash game"></canvas>
-  <div class="moveButtons">
-    <button id="leftBtn">◀</button>
-    <button id="rightBtn">▶</button>
-  </div>
-  <button id="jumpBtn">JUMP ⬆</button>
-</div>
       <div id="overlay" class="overlay">
         <div class="panel">
           <div class="eyebrow">A TINY GAME WITH BIG SURPRISES</div>
@@ -49,10 +49,13 @@
       <div class="desktop-help"><span>← →</span> MOVE <span>SPACE</span> JUMP <span>R</span> RESTART</div>
       <div class="touch-controls">
         <button id="leftBtn" aria-label="Move left">◀</button>
-       
+        <button id="jumpBtn" class="jump" aria-label="Jump">JUMP</button>
         <button id="rightBtn" aria-label="Move right">▶</button>
-       
-         <button id="jumpBtn" class="jump" aria-label="Jump">JUMP</button>
-      
+      </div>
+      <button id="restartBtn" class="restart">↻ RESTART</button>
+    </footer>
+    <p class="note">An original mini platform game inspired by tricky trap games.</p>
+  </main>
+  <script src="script.js"></script>
 </body>
 </html>
