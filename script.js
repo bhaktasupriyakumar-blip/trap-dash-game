@@ -400,6 +400,15 @@ function bindHold(id,key) {
 
 
 
+async function goFullScreen() {
+  const game = document.querySelector("canvas") ||
+               document.documentElement;
+
+  if (game.requestFullscreen) {
+    await game.requestFullscreen();
+  }
+}
+
 
 
 
