@@ -151,3 +151,46 @@ h1 em { color:var(--orange); font-style:normal; }
     opacity: 1 !important;
 }
 
+
+
+
+#mobileControls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed;
+  bottom: 25px;
+  left: 20px;
+  right: 20px;
+  z-index: 999999;
+  pointer-events: none;
+}
+
+#mobileControls button {
+  pointer-events: auto;
+  padding: 18px 24px;
+  font-size: 22px;
+  font-weight: bold;
+  color: white;
+  background: #104c5b;
+  border: 2px solid #65cfc0;
+  border-radius: 15px;
+  touch-action: none;
+  user-select: none;
+}
+
+.moveButtons {
+  display: flex;
+  gap: 12px;
+}
+
+:fullscreen #mobileControls {
+  display: flex !important;
+}
+
+@media (pointer: coarse) {
+  #mobileControls {
+    display: flex;
+  }
+}
+
