@@ -36,26 +36,27 @@ let player, platforms, spikes, saws, goal, traps, cameraShake = 0;
 
 const levelData = [
 
+//   //level 1
 
   { name:'FIRST STEPS', floor:455, goalX:850, spikes:[{x:330,w:95,hidden:true,trigger:260},{x:610,w:90}], saws:[{x:545,y:395,r:23,axis:'x',range:65,speed:1.7}], platforms:[] },
 
-
+ //level 2
 
   { name:'NOT SO SAFE', floor:455, goalX:860, spikes:[{x:250,w:105},{x:480,w:100,hidden:true,trigger:430},{x:700,w:90}], saws:[{x:390,y:390,r:23,axis:'y',range:70,speed:2.6},{x:640,y:410,r:22,axis:'x',range:70,speed:2.8}], platforms:[] },
 
-
+ //level 3
 
   { name:'THE GAP', floor:455, goalX:860, spikes:[{x:300,w:115},{x:570,w:100}], saws:[{x:450,y:365,r:26,axis:'x',range:125,speed:3}], platforms:[{x:400,y:365,w:105,h:18}] },
 
 
-
+ //level 4
   { name:'SNEAKY FLOOR', floor:455, goalX:860, spikes:[{x:200,w:90,hidden:true,trigger:150},{x:410,w:120,hidden:true,trigger:350},{x:680,w:90}], saws:[{x:540,y:390,r:24,axis:'y',range:90,speed:3.2}], platforms:[] },
 
-
+ //level 5
 
   { name:'FINAL SURPRISE', floor:455, goalX:860, spikes:[{x:250,w:100},{x:480,w:110},{x:710,w:90,hidden:true,trigger:650}], saws:[{x:390,y:390,r:24,axis:'x',range:90,speed:3.4},{x:630,y:390,r:24,axis:'y',range:85,speed:3.5}], platforms:[{x:550,y:330,w:120,h:17}] },
 
-
+ //level 6
 
   {
     name: "SPIKE ROAD", floor:455, goalX:860,
@@ -63,91 +64,298 @@ const levelData = [
     saws:[],
     platforms:[]
   },
+
+   //level 7
+
+
   {
     name: "DOUBLE SAW", floor:455, goalX:860,
     spikes:[{x:420,w:100}],
     saws:[{x:260,y:390,r:25,axis:"x",range:80,speed:3},{x:650,y:390,r:25,axis:"x",range:90,speed:3.5}],
     platforms:[]
   },
+
+
+   //level 8
   {
     name: "HIDDEN DANGER", floor:455, goalX:860,
     spikes:[{x:250,w:100,hidden:true,trigger:180},{x:500,w:110,hidden:true,trigger:430},{x:730,w:80,hidden:true,trigger:680}],
     saws:[],
     platforms:[]
   },
+
+   //level 9
   {
     name: "JUMP MASTER", floor:455, goalX:860,
     spikes:[{x:270,w:120},{x:570,w:130}],
     saws:[{x:430,y:350,r:23,axis:"y",range:65,speed:3}],
     platforms:[{x:380,y:360,w:100,h:18},{x:620,y:340,w:100,h:18}]
   },
+
+   //level 10
   {
     name: "SAW ATTACK", floor:455, goalX:860,
     spikes:[{x:600,w:100}],
     saws:[{x:250,y:380,r:25,axis:"y",range:90,speed:4},{x:450,y:380,r:25,axis:"x",range:100,speed:4},{x:740,y:380,r:25,axis:"y",range:80,speed:4}],
     platforms:[]
   },
+
+   //level 11
   {
     name: "TRICKY START", floor:455, goalX:860,
     spikes:[{x:150,w:90,hidden:true,trigger:100},{x:380,w:110},{x:650,w:100,hidden:true,trigger:600}],
     saws:[{x:500,y:390,r:24,axis:"x",range:90,speed:3.5}],
     platforms:[]
   },
+
+   //level 12
   {
     name: "NARROW ESCAPE", floor:455, goalX:860,
     spikes:[{x:220,w:140},{x:500,w:140},{x:740,w:70}],
     saws:[{x:390,y:350,r:22,axis:"y",range:70,speed:3}],
     platforms:[{x:390,y:370,w:80,h:18},{x:650,y:360,w:70,h:18}]
   },
+
+   //level 13
   {
     name: "SURPRISE FLOOR", floor:455, goalX:860,
     spikes:[{x:200,w:100,hidden:true,trigger:160},{x:400,w:100,hidden:true,trigger:360},{x:600,w:100,hidden:true,trigger:560},{x:780,w:60}],
     saws:[],
     platforms:[]
   },
+
+   //level 14
   {
     name: "TRIPLE TROUBLE", floor:455, goalX:860,
     spikes:[{x:350,w:100},{x:650,w:100}],
     saws:[{x:220,y:390,r:22,axis:"x",range:60,speed:4},{x:500,y:390,r:24,axis:"y",range:70,speed:4},{x:780,y:390,r:22,axis:"x",range:60,speed:4}],
     platforms:[]
   },
+
+   //level 15
   {
     name: "CRAZY JUMPS", floor:455, goalX:860,
     spikes:[{x:180,w:120},{x:400,w:120},{x:650,w:130}],
     saws:[{x:530,y:340,r:23,axis:"x",range:100,speed:4}],
     platforms:[{x:300,y:360,w:90,h:18},{x:550,y:350,w:90,h:18}]
   },
+
+   //level 16
   {
     name: "DEATH CORRIDOR", floor:455, goalX:860,
     spikes:[{x:220,w:100},{x:450,w:100},{x:680,w:100}],
     saws:[{x:340,y:390,r:23,axis:"y",range:90,speed:4},{x:580,y:390,r:23,axis:"y",range:90,speed:4}],
     platforms:[]
   },
+
+   //level 17
   {
     name: "THE LAST TRAP", floor:455, goalX:860,
     spikes:[{x:180,w:90,hidden:true,trigger:130},{x:370,w:110},{x:600,w:110,hidden:true,trigger:550}],
     saws:[{x:470,y:350,r:25,axis:"x",range:110,speed:4.5},{x:750,y:390,r:23,axis:"y",range:75,speed:4}],
     platforms:[{x:400,y:350,w:100,h:18}]
   },
+
+   //level 18
   {
     name: "IMPOSSIBLE ROAD", floor:455, goalX:860,
     spikes:[{x:160,w:100},{x:350,w:100},{x:550,w:100},{x:740,w:80}],
     saws:[{x:260,y:350,r:23,axis:"y",range:80,speed:4},{x:650,y:350,r:23,axis:"y",range:80,speed:4}],
     platforms:[]
   },
+
+   //level 19
   {
     name: "MASTER LEVEL", floor:455, goalX:860,
     spikes:[{x:220,w:100,hidden:true,trigger:170},{x:450,w:110},{x:700,w:100}],
     saws:[{x:350,y:380,r:25,axis:"x",range:100,speed:5},{x:600,y:380,r:25,axis:"y",range:100,speed:4.5}],
     platforms:[{x:390,y:350,w:100,h:18},{x:650,y:330,w:90,h:18}]
   },
+
+   //level 20
   {
     name: "ULTIMATE DEVIL", floor:455, goalX:860,
     spikes:[{x:160,w:100,hidden:true,trigger:120},{x:350,w:110},{x:550,w:110,hidden:true,trigger:500},{x:740,w:90}],
     saws:[{x:260,y:370,r:25,axis:"x",range:100,speed:5},{x:480,y:350,r:25,axis:"y",range:90,speed:5},{x:680,y:370,r:25,axis:"x",range:100,speed:5}],
     platforms:[{x:390,y:340,w:100,h:18},{x:620,y:320,w:100,h:18}]
-  }
+  },
+
+
+{
+  name: "21. DOUBLE TROUBLE",
+  floor: 455,
+  goalX: 850,
+  spikes: [
+    { x: 250, w: 90 },
+    { x: 470, w: 100, hidden: true, trigger: 390 },
+    { x: 700, w: 90 }
+  ],
+  saws: [
+    { x: 380, y: 395, r: 24, axis: "x", range: 65, speed: 2.5 },
+    { x: 650, y: 395, r: 25, axis: "y", range: 55, speed: 2 }
+  ],
+  platforms: []
+},
+
+{
+  name: "22. FAKE FLOOR",
+  floor: 455,
+  goalX: 900,
+  spikes: [
+    { x: 350, w: 100, hidden: true, trigger: 280 },
+    { x: 650, w: 120 }
+  ],
+  saws: [
+    { x: 500, y: 395, r: 25, axis: "x", range: 100, speed: 3 }
+  ],
+  platforms: [
+    { x: 400, y: 350, w: 100 }
+  ]
+},
+
+{
+  name: "23. SAW ATTACK",
+  floor: 455,
+  goalX: 950,
+  spikes: [
+    { x: 250, w: 80 },
+    { x: 750, w: 100, hidden: true, trigger: 680 }
+  ],
+  saws: [
+    { x: 350, y: 395, r: 28, axis: "x", range: 100, speed: 3.5 },
+    { x: 600, y: 395, r: 28, axis: "y", range: 80, speed: 3 },
+    { x: 820, y: 395, r: 25, axis: "x", range: 70, speed: 4 }
+  ],
+  platforms: []
+},
+
+{
+  name: "24. HIDDEN DANGER",
+  floor: 455,
+  goalX: 900,
+  spikes: [
+    { x: 300, w: 100, hidden: true, trigger: 250 },
+    { x: 550, w: 100, hidden: true, trigger: 500 },
+    { x: 750, w: 90 }
+  ],
+  saws: [
+    { x: 450, y: 395, r: 24, axis: "y", range: 75, speed: 2.5 }
+  ],
+  platforms: []
+},
+
+{
+  name: "25. THE CRUSHER",
+  floor: 455,
+  goalX: 950,
+  spikes: [
+    { x: 250, w: 100 },
+    { x: 650, w: 120 }
+  ],
+  saws: [
+    { x: 480, y: 395, r: 26, axis: "x", range: 90, speed: 3 }
+  ],
+  platforms: [
+    { x: 350, y: 340, w: 100 },
+    { x: 700, y: 320, w: 100 }
+  ]
+},
+
+{
+  name: "26. NO ESCAPE",
+  floor: 455,
+  goalX: 1000,
+  spikes: [
+    { x: 200, w: 90 },
+    { x: 420, w: 110, hidden: true, trigger: 350 },
+    { x: 700, w: 100 },
+    { x: 850, w: 80 }
+  ],
+  saws: [
+    { x: 330, y: 395, r: 25, axis: "x", range: 70, speed: 3 },
+    { x: 600, y: 395, r: 27, axis: "y", range: 90, speed: 3.5 },
+    { x: 800, y: 395, r: 25, axis: "x", range: 80, speed: 4 }
+  ],
+  platforms: []
+},
+
+{
+  name: "27. TROLL MASTER",
+  floor: 455,
+  goalX: 950,
+  spikes: [
+    { x: 300, w: 100, hidden: true, trigger: 250 },
+    { x: 600, w: 120, hidden: true, trigger: 540 },
+    { x: 820, w: 90 }
+  ],
+  saws: [
+    { x: 450, y: 395, r: 28, axis: "y", range: 100, speed: 3 },
+    { x: 750, y: 395, r: 25, axis: "x", range: 90, speed: 4 }
+  ],
+  platforms: [
+    { x: 500, y: 330, w: 100 }
+  ]
+},
+
+{
+  name: "28. THE LAST DOOR",
+  floor: 455,
+  goalX: 1000,
+  spikes: [
+    { x: 250, w: 100 },
+    { x: 500, w: 100, hidden: true, trigger: 430 },
+    { x: 750, w: 100 }
+  ],
+  saws: [
+    { x: 400, y: 395, r: 25, axis: "x", range: 100, speed: 3.5 },
+    { x: 700, y: 395, r: 28, axis: "y", range: 80, speed: 3 }
+  ],
+  platforms: []
+},
+
+{
+  name: "29. IMPOSSIBLE PATH",
+  floor: 455,
+  goalX: 1100,
+  spikes: [
+    { x: 200, w: 100 },
+    { x: 400, w: 100, hidden: true, trigger: 350 },
+    { x: 650, w: 120 },
+    { x: 900, w: 100, hidden: true, trigger: 850 }
+  ],
+  saws: [
+    { x: 320, y: 395, r: 25, axis: "y", range: 80, speed: 3 },
+    { x: 580, y: 395, r: 27, axis: "x", range: 100, speed: 4 },
+    { x: 820, y: 395, r: 25, axis: "y", range: 90, speed: 3.5 }
+  ],
+  platforms: [
+    { x: 450, y: 330, w: 100 },
+    { x: 750, y: 310, w: 100 }
+  ]
+},
+
+{
+  name: "30. FINAL NIGHTMARE",
+  floor: 455,
+  goalX: 1200,
+  spikes: [
+    { x: 200, w: 100 },
+    { x: 400, w: 110, hidden: true, trigger: 350 },
+    { x: 650, w: 120 },
+    { x: 900, w: 100, hidden: true, trigger: 850 },
+    { x: 1080, w: 80 }
+  ],
+  saws: [
+    { x: 300, y: 395, r: 27, axis: "x", range: 90, speed: 4 },
+    { x: 550, y: 395, r: 28, axis: "y", range: 100, speed: 3.5 },
+    { x: 800, y: 395, r: 28, axis: "x", range: 110, speed: 4 },
+    { x: 1050, y: 395, r: 27, axis: "y", range: 90, speed: 4 }
+  ],
+  platforms: []
+}
+
 ];
+
 
 
 
@@ -396,7 +604,5 @@ function bindHold(id,key) {
   el.addEventListener('pointerdown',on); el.addEventListener('pointerup',off);
   el.addEventListener('pointerleave',off); el.addEventListener('pointercancel',off);
 }
-
-
-
-
+bindHold('leftBtn','ArrowLeft'); bindHold('rightBtn','ArrowRight'); bindHold('jumpBtn',' ');
+makeLevel(); loop();
