@@ -551,3 +551,18 @@ connectButton("rightBtn", "right");
 connectButton("jumpBtn", "jump");
 
 
+
+
+if (touchKeys.left) {
+  // Player left movement
+}
+
+if (touchKeys.right) {
+  // Player right movement
+}
+
+if (touchKeys.jump) {
+  // Player jump
+}
+
+
