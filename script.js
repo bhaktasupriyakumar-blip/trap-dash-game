@@ -441,6 +441,51 @@ setupTouchButton("rightBtn", "ArrowRight");
 setupTouchButton("jumpBtn", " ");
 
 
+bindHold('leftBtn','ArrowLeft'); bindHold('rightBtn','ArrowRight'); bindHold('jumpBtn',' ');
+makeLevel(); loop();
+
+
+
+// MOBILE TOUCH CONTROLS
+
+function pressKey(key, pressed) {
+  const event = new KeyboardEvent(
+    pressed ? "keydown" : "keyup",
+    {
+      key: key,
+      code: key === " " ? "Space" :
+            key === "ArrowLeft" ? "ArrowLeft" :
+            key === "ArrowRight" ? "ArrowRight" : key,
+      bubbles: true
+    }
+  );
+
+  document.dispatchEvent(event);
+}
+
+function setupTouchButton(id, key) {
+  const btn = document.getElementById(id);
+
+  btn.addEventListener("pointerdown", e => {
+    e.preventDefault();
+    btn.setPointerCapture(e.pointerId);
+    pressKey(key, true);
+  });
+
+  function release() {
+    pressKey(key, false);
+  }
+
+  btn.addEventListener("pointerup", release);
+  btn.addEventListener("pointercancel", release);
+  btn.addEventListener("lostpointercapture", release);
+}
+
+setupTouchButton("leftBtn", "ArrowLeft");
+setupTouchButton("rightBtn", "ArrowRight");
+setupTouchButton("jumpBtn", " ");
+
+
 // FULL SCREEN
 
 async function goFullScreen() {
@@ -460,8 +505,3 @@ async function goFullScreen() {
 }
 
 
-
-
-
-bindHold('leftBtn','ArrowLeft'); bindHold('rightBtn','ArrowRight'); bindHold('jumpBtn',' ');
-makeLevel(); loop();
