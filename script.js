@@ -396,5 +396,20 @@ function bindHold(id,key) {
   el.addEventListener('pointerdown',on); el.addEventListener('pointerup',off);
   el.addEventListener('pointerleave',off); el.addEventListener('pointercancel',off);
 }
+
+
+
+
+async function goFullScreen() {
+  const game = document.querySelector("canvas") ||
+               document.documentElement;
+
+  if (game.requestFullscreen) {
+    await game.requestFullscreen();
+  }
+}
+
+
+
 bindHold('leftBtn','ArrowLeft'); bindHold('rightBtn','ArrowRight'); bindHold('jumpBtn',' ');
 makeLevel(); loop();
