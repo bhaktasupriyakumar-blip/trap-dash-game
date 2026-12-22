@@ -54,28 +54,4 @@ h1 em { color:var(--orange); font-style:normal; }
 
 
 
-#mobileControls {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  position: fixed;
-  bottom: 25px;
-  left: 20px;
-  right: 20px;
-  z-index: 9999;
-}
 
-#mobileControls button {
-  font-size: 22px;
-  padding: 18px 25px;
-  border: 2px solid #65cfc0;
-  border-radius: 12px;
-  background: #104c5b;
-  color: white;
-  touch-action: none;
-}
-
-.moveButtons {
-  display: flex;
-  gap: 12px;
-}
