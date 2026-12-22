@@ -593,24 +593,100 @@ function mobileKey(buttonId, key) {
   btn.addEventListener("lostpointercapture", stop);
 }
 
+
+/* MOBILE KEYBOARD CONTROL */
+
+function mobileKey(buttonId, key) {
+  const btn = document.getElementById(buttonId);
+  if (!btn) return;
+
+  let active = false;
+
+  function start(e) {
+    e.preventDefault();
+    if (active) return;
+    active = true;
+
+    document.dispatchEvent(
+      new KeyboardEvent("keydown", {
+        key: key,
+        bubbles: true,
+        cancelable: true
+      })
+    );
+  }
+
+  function stop(e) {
+    e.preventDefault();
+    if (!active) return;
+    active = false;
+
+    document.dispatchEvent(
+      new KeyboardEvent("keyup", {
+        key: key,
+        bubbles: true,
+        cancelable: true
+      })
+    );
+  }
+
+  btn.addEventListener("pointerdown", start);
+  btn.addEventListener("pointerup", stop);
+  btn.addEventListener("pointercancel", stop);
+  btn.addEventListener("lostpointercapture", stop);
+}
+
+
+
+/* MOBILE KEYBOARD CONTROL */
+
+function mobileKey(buttonId, key) {
+  const btn = document.getElementById(buttonId);
+  if (!btn) return;
+
+  let active = false;
+
+  function start(e) {
+    e.preventDefault();
+    if (active) return;
+    active = true;
+
+    document.dispatchEvent(
+      new KeyboardEvent("keydown", {
+        key: key,
+        bubbles: true,
+        cancelable: true
+      })
+    );
+  }
+
+  function stop(e) {
+    e.preventDefault();
+    if (!active) return;
+    active = false;
+
+    document.dispatchEvent(
+      new KeyboardEvent("keyup", {
+        key: key,
+        bubbles: true,
+        cancelable: true
+      })
+    );
+  }
+
+  btn.addEventListener("pointerdown", start);
+  btn.addEventListener("pointerup", stop);
+  btn.addEventListener("pointercancel", stop);
+  btn.addEventListener("lostpointercapture", stop);
+}
+
 mobileKey("leftBtn", "ArrowLeft");
 mobileKey("rightBtn", "ArrowRight");
 mobileKey("jumpBtn", " ");
 
-
-// FULLSCREEN
-
-async function goFullScreen() {
-  try {
-    if (!document.fullscreenElement) {
-      await document.documentElement.requestFullscreen();
-    } else {
-      await document.exitFullscreen();
-    }
-  } catch (error) {
-    console.error(error);
-  }
 }
+
+
 
 
 
