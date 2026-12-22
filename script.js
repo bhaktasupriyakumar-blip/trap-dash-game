@@ -400,14 +400,65 @@ function bindHold(id,key) {
 
 
 
-async function goFullScreen() {
-  const game = document.querySelector("canvas") ||
-               document.documentElement;
 
-  if (game.requestFullscreen) {
-    await game.requestFullscreen();
+// MOBILE TOUCH CONTROLS
+
+function pressKey(key, pressed) {
+  const event = new KeyboardEvent(
+    pressed ? "keydown" : "keyup",
+    {
+      key: key,
+      code: key === " " ? "Space" :
+            key === "ArrowLeft" ? "ArrowLeft" :
+            key === "ArrowRight" ? "ArrowRight" : key,
+      bubbles: true
+    }
+  );
+
+  document.dispatchEvent(event);
+}
+
+function setupTouchButton(id, key) {
+  const btn = document.getElementById(id);
+
+  btn.addEventListener("pointerdown", e => {
+    e.preventDefault();
+    btn.setPointerCapture(e.pointerId);
+    pressKey(key, true);
+  });
+
+  function release() {
+    pressKey(key, false);
+  }
+
+  btn.addEventListener("pointerup", release);
+  btn.addEventListener("pointercancel", release);
+  btn.addEventListener("lostpointercapture", release);
+}
+
+setupTouchButton("leftBtn", "ArrowLeft");
+setupTouchButton("rightBtn", "ArrowRight");
+setupTouchButton("jumpBtn", " ");
+
+
+// FULL SCREEN
+
+async function goFullScreen() {
+  try {
+    const target = document.documentElement;
+
+    if (!document.fullscreenElement) {
+      await target.requestFullscreen();
+    }
+
+    if (screen.orientation && screen.orientation.lock) {
+      await screen.orientation.lock("landscape").catch(() => {});
+    }
+  } catch (error) {
+    console.log("Fullscreen not supported", error);
   }
 }
+
 
 
 
