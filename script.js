@@ -506,5 +506,15 @@ async function goFullScreen() {
 
 
 
+document.addEventListener("fullscreenchange", () => {
+    const controls = document.getElementById("mobileControls");
+
+    if (controls) {
+        controls.style.display = "flex";
+        controls.style.visibility = "visible";
+        controls.style.opacity = "1";
+    }
+});
+
 
 
