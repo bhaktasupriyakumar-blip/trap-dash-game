@@ -517,4 +517,37 @@ document.addEventListener("fullscreenchange", () => {
 });
 
 
+/* TRAP DASH MOBILE BUTTON INPUT */
+
+const touchKeys = {
+  left: false,
+  right: false,
+  jump: false
+};
+
+function connectButton(id, key) {
+  const btn = document.getElementById(id);
+  if (!btn) return;
+
+  btn.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    touchKeys[key] = true;
+  });
+
+  const release = (e) => {
+    e.preventDefault();
+    touchKeys[key] = false;
+  };
+
+  btn.addEventListener("pointerup", release);
+  btn.addEventListener("pointercancel", release);
+  btn.addEventListener("lostpointercapture", () => {
+    touchKeys[key] = false;
+  });
+}
+
+connectButton("leftBtn", "left");
+connectButton("rightBtn", "right");
+connectButton("jumpBtn", "jump");
+
 
